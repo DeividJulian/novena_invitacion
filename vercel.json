@@ -3,7 +3,6 @@
   "outputDirectory": "build/web",
   "devCommand": "flutter run -d chrome --web-port 3000",
   "installCommand": "flutter pub get",
-  "framework": "flutter",
   "rewrites": [
     {
       "source": "/(.*)",
