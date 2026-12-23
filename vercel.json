@@ -1,4 +1,9 @@
 {
+  "build": {
+    "docker": {
+      "dockerfile": "Dockerfile"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",
