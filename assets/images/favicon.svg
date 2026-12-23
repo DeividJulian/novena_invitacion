@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B5E20"/>
+      <stop offset="100%" style="stop-color:#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFD700"/>
+      <stop offset="100%" style="stop-color:#FFA500"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="url(#bgGrad)" stroke="#C62828" stroke-width="2"/>
+  
+  <!-- Decorative snowflakes -->
+  <g fill="white" opacity="0.3">
+    <polygon points="50,15 52,22 60,22 54,27 56,35 50,30 44,35 46,27 40,22 48,22"/>
+    <polygon points="80,25 81,29 86,29 83,32 84,37 80,33 76,37 77,32 74,29 79,29" transform="scale(0.6) translate(50,10)"/>
+    <polygon points="20,25 21,29 26,29 23,32 24,37 20,33 16,37 17,32 14,29 19,29" transform="scale(0.6) translate(-30,10)"/>
+  </g>
+  
+  <!-- Main star -->
+  <polygon points="50,20 54,32 66,32 57,40 60,52 50,46 40,52 43,40 34,32 46,32" 
+           fill="url(#starGrad)" filter="url(#glow)" stroke="#FF8C00" stroke-width="1"/>
+  
+  <!-- Inner star detail -->
+  <polygon points="50,28 52,34 57,34 53,38 54,43 50,40 46,43 47,38 43,34 48,34" 
+           fill="#FFF8E1" opacity="0.9"/>
+  
+  <!-- Christmas tree silhouette -->
+  <g fill="#C62828" opacity="0.4">
+    <path d="M50 60 L35 85 L65 85 Z"/>
+    <path d="M50 55 L30 80 L70 80 Z" transform="translate(0,5) scale(0.8)"/>
+    <path d="M50 50 L25 75 L75 75 Z" transform="translate(0,10) scale(0.6)"/>
+  </g>
+  
+  <!-- Tree trunk -->
+  <rect x="47" y="88" width="6" height="8" fill="#8D6E63"/>
+  
+  <!-- Star on tree -->
+  <polygon points="50,55 51,58 54,58 52,60 53,63 50,61 47,63 48,60 46,58 49,58" 
+           fill="#FFD700" filter="url(#glow)"/>
+  
+  <!-- Baubles on tree -->
+  <circle cx="45" cy="75" r="3" fill="#FF5252" opacity="0.8"/>
+  <circle cx="55" cy="77" r="2.5" fill="#4CAF50" opacity="0.8"/>
+  <circle cx="48" cy="70" r="2" fill="#FFD700" opacity="0.8"/>
+  <circle cx="52" cy="82" r="2.5" fill="#2196F3" opacity="0.8"/>
+</svg>

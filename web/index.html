@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Invitación interactiva para la Novena de Aguinaldos - Celebración navideña familiar">
+  <meta name="theme-color" content="#C62828">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Novena Invitación">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🎄 Invitación Novena de Aguinaldos">
+  <meta property="og:description" content="Una invitación especial navideña para celebrar la Novena en familia">
+  <meta property="og:image" content="assets/images/og-image.png">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="🎄 Invitación Novena de Aguinaldos">
+  <meta property="twitter:description" content="Una invitación especial navideña para celebrar la Novena en familia">
+  
+  <title>Novena de Aguinaldos - Invitación Navideña</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Preload critical assets -->
+  <link rel="preload" href="assets/audio/el_tamborilero.mp3" as="audio">
+  <link rel="preload" href="videos/video_1.mp4" as="video">
+  <link rel="preload" href="videos/video_2.mp4" as="video">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #1B5E20;
+    }
+    
+    #loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #1B5E20 0%, #2E7D32 50%, #388E3C 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    
+    .loading-snowflake {
+      width: 60px;
+      height: 60px;
+      color: white;
+      animation: spin 2s linear infinite;
+      margin-bottom: 24px;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      color: white;
+      font-size: 20px;
+      font-weight: 600;
+      font-family: Georgia, serif;
+      letter-spacing: 1px;
+    }
+    
+    .loading-subtext {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      margin-top: 8px;
+      font-style: italic;
+    }
+    
+    .loading-bar {
+      width: 200px;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+      margin-top: 32px;
+      overflow: hidden;
+    }
+    
+    .loading-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #C62828, #FF5252);
+      border-radius: 2px;
+      animation: loadingProgress 3s ease-in-out forwards;
+    }
+    
+    @keyframes loadingProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    
+    /* Sparkles on loading screen */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    flutter-view {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" aria-busy="true" aria-label="Cargando invitación navideña">
+    <svg class="loading-snowflake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 2v20M12 2a10 10 0 0 1 0 20M4.93 4.93l10 10M4.93 19.07l10-10M2 12h20M2 12a10 10 0 0 1 20 0M7.07 7.07l10 10M7.07 16.93l10-10"/>
+      <circle cx="12" cy="12" r="3" stroke-width="2"/>
+    </svg>
+    <div class="loading-text">Novena de Aguinaldos</div>
+    <div class="loading-subtext">Preparando tu invitación navideña...</div>
+    <div class="loading-bar">
+      <div class="loading-bar-fill"></div>
+    </div>
+    <!-- Decorative sparkles -->
+    <div class="sparkle" style="top: 15%; left: 10%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="top: 20%; right: 15%; animation-delay: 0.3s;"></div>
+    <div class="sparkle" style="bottom: 25%; left: 15%; animation-delay: 0.6s;"></div>
+    <div class="sparkle" style="bottom: 15%; right: 10%; animation-delay: 0.9s;"></div>
+    <div class="sparkle" style="top: 50%; left: 5%; animation-delay: 1.2s;"></div>
+    <div class="sparkle" style="top: 30%; right: 5%; animation-delay: 1.5s;"></div>
+  </div>
+
+  <!-- Flutter App -->
+  <flutter-view id="flutter-view"></flutter-view>
+
+  <script>
+    // Service Worker Registration for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/flutter_service_worker.js')
+          .then(reg => console.log('Service Worker registrado:', reg.scope))
+          .catch(err => console.log('Service Worker error:', err));
+      });
+    }
+
+    // Loading screen management
+    window.addEventListener('load', () => {
+      const loadingScreen = document.getElementById('loading-screen');
+      // Minimum display time for better UX
+      setTimeout(() => {
+        loadingScreen.classList.add('hidden');
+        // Remove from DOM after transition
+        setTimeout(() => loadingScreen.remove(), 500);
+      }, 2000);
+    });
+
+    // Prevent pull-to-refresh on mobile
+    document.body.addEventListener('touchmove', (e) => {
+      if (e.target.closest('flutter-view')) return;
+      if (window.scrollY === 0) e.preventDefault();
+    }, { passive: false });
+
+    // Handle orientation change
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+      }, 100);
+    });
+
+    // Audio context unlock for mobile (user gesture required)
+    let audioUnlocked = false;
+    function unlockAudio() {
+      if (!audioUnlocked) {
+        audioUnlocked = true;
+        document.removeEventListener('touchstart', unlockAudio);
+        document.removeEventListener('click', unlockAudio);
+      }
+    }
+    document.addEventListener('touchstart', unlockAudio, { once: true });
+    document.addEventListener('click', unlockAudio, { once: true });
+
+    // Performance monitoring
+    if ('performance' in window) {
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const perf = performance.getEntriesByType('navigation')[0];
+          console.log(`Page load time: ${perf.loadEventEnd - perf.startTime}ms`);
+        }, 0);
+      });
+    }
+  </script>
+
+  <!-- Flutter Bootstrap -->
+  <script src="flutter.js" defer></script>
+  <script>
+    // Configure Flutter engine
+    window.flutterConfiguration = {
+      renderer: 'canvaskit',
+      canvasKitVariant: 'auto',
+      canvasKitBaseUrl: 'https://unpkg.com/canvaskit-wasm@0.38.0/bin/',
+    };
+  </script>
+</body>
+</html>

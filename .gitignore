@@ -1,0 +1,38 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+*.dart_tool/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flutter specific
+*.log
+*.pid
+*.seed
+
+# Web build
+build/web/
+
+# Local config
+*.local.dart
+
+# Environment
+.env
+.env.local
+
+# Vercel
+.vercel
+
+# Cache
+*.tmp
+*.temp
